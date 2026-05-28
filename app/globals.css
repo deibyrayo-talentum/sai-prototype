@@ -71,6 +71,16 @@ a {
   font-size: 14px;
 }
 
+.proto-table tfoot td {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  background: var(--sai-gray-50);
+  border-top: 1px solid var(--sai-gray-200);
+  border-bottom: 0;
+}
+
 .proto-layout-internal {
   min-height: 100vh;
   display: grid;

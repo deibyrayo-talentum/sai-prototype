@@ -34,6 +34,12 @@ export default function HistorialPage() {
                 </tr>
               ))}
             </tbody>
+            <tfoot>
+              <tr>
+                <td colSpan={3}>Mostrando {solicitudes.length} registros</td>
+                <td colSpan={2} style={{ textAlign: "right" }}>Historial tabulado al pie de la tabla</td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </section>

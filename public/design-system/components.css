@@ -225,10 +225,15 @@ body {
 /* ----- MODAL ----- */
 .sai-modal__scrim {
   position: fixed; inset: 0;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: rgba(11, 35, 72, 0.5);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: grid; place-items: center;
   padding: var(--sp-6);
+  overflow: auto;
   z-index: 50;
   animation: sai-fade 200ms var(--ease-out);
 }
