@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { getEstadoBadgeTone, solicitudes } from "@/app/prototype-data";
-import { InternalAccountMenu } from "@/app/components/internal-account-menu";
 import { LATEST_REQUEST_KEY, toSolicitudRow, type PrototypeDraft } from "@/app/prototype-session";
+import { InternalSidebar } from "@/app/components/internal-sidebar";
+import { InternalSectionHeader } from "@/app/components/internal-section-header";
 
 function EstadoBadge({ estado }: { estado: (typeof solicitudes)[number]["estado"] }) {
   const tone = getEstadoBadgeTone(estado);
@@ -41,42 +41,20 @@ export default function SolicitudesPage() {
 
   return (
     <main className="proto-layout-internal">
-      <aside className="proto-sidebar">
-        <Link href="/" className="proto-brand" style={{ marginBottom: 22 }} aria-label="Ir al inicio">
-          <Image src="/design-system/assets/logos/sai-color.png" alt="SAI" width={54} height={24} />
-          <div>
-            <div>SAI TECH</div>
-            <div style={{ fontSize: 12, letterSpacing: "normal", fontWeight: 600, textTransform: "none", color: "var(--fg-muted)" }}>
-              Talento Humano
-            </div>
-          </div>
-        </Link>
-        <div style={{ marginBottom: 14, fontSize: 11, fontWeight: 800, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--fg-muted)" }}>
-          Menu principal
-        </div>
-        <nav style={{ display: "grid", gap: 8 }}>
-          <span className="sai-btn sai-btn--aqua" style={{ justifyContent: "flex-start" }}>Solicitudes</span>
-          <Link href="/portal-interno/historial" className="sai-btn sai-btn--ghost" style={{ justifyContent: "flex-start" }}>
-            Historial de Certificados
-          </Link>
-        </nav>
-        <InternalAccountMenu />
-      </aside>
+      <InternalSidebar active="solicitudes" />
 
       <section className="proto-main">
-        <header className="proto-card" style={{ padding: "10px 18px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
-            <div>
-              <p style={{ margin: 0, color: "var(--fg-muted)", fontSize: 12, fontWeight: 700 }}>Portal Interno</p>
-              <h1 style={{ margin: "2px 0 0", fontFamily: "var(--font-display)", color: "var(--fg-strong)", fontSize: "var(--fs-display-md)" }}>Solicitudes</h1>
-              <p style={{ margin: "1px 0 0", color: "var(--fg-muted)", fontSize: 13 }}>Gestion y seguimiento de tramites de certificados laborales</p>
-            </div>
+        <InternalSectionHeader
+          compact
+          title="Solicitudes"
+          subtitle="Gestion y seguimiento de tramites de certificados laborales"
+          right={
             <div style={{ textAlign: "right" }}>
               <div style={{ fontWeight: 800, color: "var(--sai-navy-800)" }}>Revisor Talento Humano</div>
               <div style={{ fontSize: 12, color: "var(--fg-muted)" }}>{rows.length} registros</div>
             </div>
-          </div>
-        </header>
+          }
+        />
 
         <div className="proto-card" style={{ padding: 16 }}>
           <div style={{ fontSize: 12, letterSpacing: ".14em", fontWeight: 800, color: "var(--fg-muted)", marginBottom: 12 }}>FILTROS</div>

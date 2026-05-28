@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LATEST_REQUEST_KEY, type PrototypeDraft } from "@/app/prototype-session";
+import { PublicTopNav } from "@/app/components/public-top-nav";
 
 type Step = 1 | 2;
 
@@ -78,7 +78,7 @@ export default function PortalWizardPage() {
   if (globalError) {
     return (
       <main className="proto-shell">
-        <TopNav />
+        <PublicTopNav active="portal" />
         <section className="proto-center" style={{ maxWidth: 980, padding: "28px 0" }}>
           <div className="sai-alert sai-alert--danger">
             <p className="sai-alert__title" style={{ margin: 0 }}>No se pudo cargar la solicitud.</p>
@@ -90,7 +90,7 @@ export default function PortalWizardPage() {
 
   return (
     <main className="proto-shell">
-      <TopNav />
+      <PublicTopNav active="portal" />
       <section className="proto-center" style={{ maxWidth: 980, padding: "28px 0", display: "grid", gap: 14 }}>
         <h1 style={{ margin: "0 0 4px", fontFamily: "var(--font-display)", color: "var(--fg-strong)" }}>Portal Solicitante</h1>
         <p style={{ margin: 0, color: "var(--fg-muted)" }}>
@@ -170,23 +170,6 @@ export default function PortalWizardPage() {
         )}
       </section>
     </main>
-  );
-}
-
-function TopNav() {
-  return (
-    <header style={{ borderBottom: "1px solid var(--sai-gray-200)", background: "var(--sai-white)", padding: "12px 20px" }}>
-      <div className="proto-center" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Link href="/" className="proto-brand" aria-label="Ir al inicio">
-          <Image src="/design-system/assets/logos/sai-color.png" alt="SAI" width={52} height={24} />
-          <span>SAI TECH</span>
-        </Link>
-        <div style={{ display: "flex", gap: 8 }}>
-          <span className="sai-btn sai-btn--ghost sai-btn--sm">Portal Solicitante</span>
-          <Link href="/portal-solicitante/verificar" className="sai-btn sai-btn--outline sai-btn--sm">Verificar Certificado</Link>
-        </div>
-      </div>
-    </header>
   );
 }
 

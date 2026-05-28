@@ -1,8 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 import { DetalleClientActions } from "./detalle-client";
 import { getEstadoBadgeTone, solicitudes, type EstadoSolicitud } from "@/app/prototype-data";
-import { InternalAccountMenu } from "@/app/components/internal-account-menu";
+import { InternalSidebar } from "@/app/components/internal-sidebar";
+import { InternalSectionHeader } from "@/app/components/internal-section-header";
 
 function EstadoBadge({ estado }: { estado: EstadoSolicitud }) {
   const tone = getEstadoBadgeTone(estado);
@@ -25,35 +24,10 @@ export default async function DetalleSolicitudInternaPage({
 
   return (
     <main className="proto-layout-internal">
-      <aside className="proto-sidebar">
-        <Link href="/" className="proto-brand" style={{ marginBottom: 22 }} aria-label="Ir al inicio">
-          <Image src="/design-system/assets/logos/sai-color.png" alt="SAI" width={54} height={24} />
-          <div>
-            <div>SAI TECH</div>
-            <div style={{ fontSize: 12, letterSpacing: "normal", fontWeight: 600, textTransform: "none", color: "var(--fg-muted)" }}>
-              Talento Humano
-            </div>
-          </div>
-        </Link>
-        <div style={{ marginBottom: 14, fontSize: 11, fontWeight: 800, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--fg-muted)" }}>
-          Menu principal
-        </div>
-        <nav style={{ display: "grid", gap: 8 }}>
-          <Link className="sai-btn sai-btn--aqua" href="/portal-interno/solicitudes" style={{ justifyContent: "flex-start" }}>
-            Solicitudes
-          </Link>
-          <Link href="/portal-interno/historial" className="sai-btn sai-btn--ghost" style={{ justifyContent: "flex-start" }}>
-            Historial de Certificados
-          </Link>
-        </nav>
-        <InternalAccountMenu />
-      </aside>
+      <InternalSidebar active="solicitudes" />
 
       <section className="proto-main">
-        <header className="proto-card" style={{ padding: "12px 20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--fs-display-md)", color: "var(--fg-strong)" }}>Detalle de solicitud</h1>
-          <EstadoBadge estado={row.estado} />
-        </header>
+        <InternalSectionHeader title="Detalle de solicitud" right={<EstadoBadge estado={row.estado} />} />
 
         <article className="proto-card" style={{ padding: 20 }}>
           <h2 style={{ margin: 0, color: "var(--fg-strong)", fontSize: 21 }}>Datos de la solicitud</h2>
