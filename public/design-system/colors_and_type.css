@@ -1,0 +1,279 @@
+/* ============================================================
+   SAI Inteligente & Seguro — Colors & Typography
+   ------------------------------------------------------------
+   The brand celebrates the San Andrés archipelago: deep ocean
+   navy, Caribbean turquoise, sun yellow, sky-blue shallows, and
+   white sand. Forms are wave-edged, soft, organic.
+   ============================================================ */
+
+/* ---- Webfonts (Google Fonts substitutes; see README) ------- */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* ============ PRIMITIVE COLOR TOKENS ============ */
+
+  /* Navy — primary, signature SAI lettering */
+  --sai-navy-950: #0B2348;
+  --sai-navy-900: #122F5E;
+  --sai-navy-800: #163A6B;   /* core brand navy */
+  --sai-navy-700: #1F4A82;
+  --sai-navy-600: #2A5B9C;
+  --sai-navy-500: #3B70B5;
+
+  /* Sun — energetic yellow accent */
+  --sai-sun-700: #E0A800;
+  --sai-sun-600: #F4B81E;
+  --sai-sun-500: #FFC72C;    /* core brand yellow */
+  --sai-sun-400: #FFD661;
+  --sai-sun-300: #FFE699;
+  --sai-sun-100: #FFF4CC;
+
+  /* Aqua — Caribbean reef blue */
+  --sai-aqua-700: #1F7AB0;
+  --sai-aqua-600: #2D9CDB;
+  --sai-aqua-500: #3DB0E6;   /* mid sea */
+  --sai-aqua-400: #6BC4EE;
+  --sai-aqua-300: #9CD8EE;   /* shallows */
+  --sai-aqua-200: #CCEBF6;
+  --sai-aqua-100: #E8F6FB;
+
+  /* Coral — soft warm accent (decorative seaweed) */
+  --sai-coral-600: #E66A4E;
+  --sai-coral-500: #F08568;
+  --sai-coral-400: #F6A78F;
+  --sai-coral-100: #FCE3DA;
+
+  /* Sand & neutrals */
+  --sai-sand-100: #FBF6EC;
+  --sai-sand-200: #F4ECD8;
+
+  --sai-gray-950: #0F1726;
+  --sai-gray-900: #1A2438;
+  --sai-gray-800: #2A3550;
+  --sai-gray-700: #475066;
+  --sai-gray-600: #6B7388;
+  --sai-gray-500: #8C93A6;
+  --sai-gray-400: #B4B9C8;
+  --sai-gray-300: #D5D8E2;
+  --sai-gray-200: #E7E9F0;
+  --sai-gray-100: #F1F2F7;
+  --sai-gray-50:  #F8F9FC;
+  --sai-white:    #FFFFFF;
+
+  /* Semantic state colors */
+  --sai-success: #2E9E6B;
+  --sai-success-bg: #E2F5EC;
+  --sai-warning: #E89B1E;
+  --sai-warning-bg: #FCF1DC;
+  --sai-danger: #D64545;
+  --sai-danger-bg: #FBE3E3;
+  --sai-info: var(--sai-aqua-600);
+  --sai-info-bg: var(--sai-aqua-100);
+
+  /* ============ SEMANTIC SURFACE & TEXT ============ */
+  --bg-page:    #F4FAFE;            /* page background, faintly aqua-tinted */
+  --bg-surface: var(--sai-white);
+  --bg-sunken:  var(--sai-gray-50);
+  --bg-raised:  var(--sai-white);
+
+  --fg-strong:  var(--sai-navy-900);
+  --fg-default: var(--sai-gray-900);
+  --fg-muted:   var(--sai-gray-600);
+  --fg-subtle:  var(--sai-gray-500);
+  --fg-on-navy: var(--sai-white);
+  --fg-on-sun:  var(--sai-navy-900);
+
+  --border-default: var(--sai-gray-200);
+  --border-strong:  var(--sai-gray-300);
+  --border-focus:   var(--sai-aqua-600);
+
+  --accent-primary:   var(--sai-navy-800);
+  --accent-secondary: var(--sai-aqua-600);
+  --accent-highlight: var(--sai-sun-500);
+
+  /* ============ GRADIENTS ============ */
+  /* Ocean — primary hero gradient (navy → aqua) */
+  --grad-ocean: linear-gradient(135deg, #0B2348 0%, #163A6B 35%, #2D9CDB 100%);
+  /* Reef — bright midday water */
+  --grad-reef:  linear-gradient(180deg, #6BC4EE 0%, #2D9CDB 100%);
+  /* Shallows — soft aqua wash for surfaces/cards */
+  --grad-shallows: linear-gradient(180deg, #E8F6FB 0%, #CCEBF6 100%);
+  /* Sunrise — yellow → coral */
+  --grad-sunrise: linear-gradient(135deg, #FFC72C 0%, #F08568 100%);
+  /* Sand — page header tint */
+  --grad-sand:    linear-gradient(180deg, #FBF6EC 0%, #F4ECD8 100%);
+  /* Sky — subtle utility background */
+  --grad-sky:     linear-gradient(180deg, #FFFFFF 0%, #E8F6FB 100%);
+  /* Twilight — alternate hero (deep ocean) */
+  --grad-twilight: linear-gradient(160deg, #0B2348 0%, #1F4A82 100%);
+
+  /* ============ TYPOGRAPHY ============ */
+  /* Display — Fredoka: soft rounded chunky display, closest Google
+     substitute for the custom "SAI Inteligente & Seguro" wordmark */
+  --font-display: "Fredoka", "Quicksand", system-ui, sans-serif;
+  /* Body — Nunito: friendly rounded sans, government-document-safe */
+  --font-body: "Nunito", "Helvetica Neue", Arial, sans-serif;
+  /* Mono — JetBrains Mono for IDs, codes, telemetry */
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Type scale (rem) */
+  --fs-display-xl: 4.5rem;   /* 72 */
+  --fs-display-lg: 3.5rem;   /* 56 */
+  --fs-display-md: 2.75rem;  /* 44 */
+  --fs-h1: 2.25rem;          /* 36 */
+  --fs-h2: 1.75rem;          /* 28 */
+  --fs-h3: 1.375rem;         /* 22 */
+  --fs-h4: 1.125rem;         /* 18 */
+  --fs-body-lg: 1.0625rem;   /* 17 */
+  --fs-body: 0.9375rem;      /* 15 */
+  --fs-body-sm: 0.8125rem;   /* 13 */
+  --fs-caption: 0.75rem;     /* 12 */
+  --fs-overline: 0.6875rem;  /* 11 */
+
+  /* Line height */
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
+
+  /* Letter spacing */
+  --ls-tight: -0.01em;
+  --ls-normal: 0;
+  --ls-wide: 0.02em;
+  --ls-wider: 0.08em;
+  --ls-overline: 0.14em;
+
+  /* Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* ============ SPACING (4-pt grid) ============ */
+  --sp-0: 0;
+  --sp-1: 0.25rem;   /* 4  */
+  --sp-2: 0.5rem;    /* 8  */
+  --sp-3: 0.75rem;   /* 12 */
+  --sp-4: 1rem;      /* 16 */
+  --sp-5: 1.25rem;   /* 20 */
+  --sp-6: 1.5rem;    /* 24 */
+  --sp-8: 2rem;      /* 32 */
+  --sp-10: 2.5rem;   /* 40 */
+  --sp-12: 3rem;     /* 48 */
+  --sp-16: 4rem;     /* 64 */
+  --sp-20: 5rem;     /* 80 */
+  --sp-24: 6rem;     /* 96 */
+
+  /* ============ RADII — generous, wave-friendly ============ */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-2xl: 32px;
+  --r-pill: 999px;
+
+  /* ============ SHADOWS ============ */
+  --shadow-xs:  0 1px 2px rgba(11, 35, 72, 0.06);
+  --shadow-sm:  0 2px 6px rgba(11, 35, 72, 0.08);
+  --shadow-md:  0 6px 18px rgba(11, 35, 72, 0.10);
+  --shadow-lg:  0 14px 36px rgba(11, 35, 72, 0.14);
+  --shadow-xl:  0 28px 60px rgba(11, 35, 72, 0.20);
+  /* Inset for inputs / sunken */
+  --shadow-inset: inset 0 1px 2px rgba(11, 35, 72, 0.06);
+  /* Brand-colored focus ring */
+  --ring-focus: 0 0 0 3px rgba(45, 156, 219, 0.32);
+  --ring-danger: 0 0 0 3px rgba(214, 69, 69, 0.28);
+
+  /* ============ MOTION ============ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-wave: cubic-bezier(0.34, 1.56, 0.64, 1);    /* soft overshoot */
+  --dur-quick: 120ms;
+  --dur-snap: 180ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT STYLES — opt-in via .sai-prose / .sai-type
+   ============================================================ */
+
+.sai-type-display-xl,
+.sai-type-display-lg,
+.sai-type-display-md {
+  font-family: var(--font-display);
+  color: var(--fg-strong);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+}
+.sai-type-display-xl { font-size: var(--fs-display-xl); }
+.sai-type-display-lg { font-size: var(--fs-display-lg); }
+.sai-type-display-md { font-size: var(--fs-display-md); }
+
+.sai-type-h1,
+.sai-type-h2,
+.sai-type-h3,
+.sai-type-h4 {
+  font-family: var(--font-display);
+  color: var(--fg-strong);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-tight);
+}
+.sai-type-h1 { font-size: var(--fs-h1); font-weight: var(--fw-bold); }
+.sai-type-h2 { font-size: var(--fs-h2); }
+.sai-type-h3 { font-size: var(--fs-h3); }
+.sai-type-h4 { font-size: var(--fs-h4); }
+
+.sai-type-body-lg,
+.sai-type-body,
+.sai-type-body-sm {
+  font-family: var(--font-body);
+  color: var(--fg-default);
+  line-height: var(--lh-relaxed);
+  font-weight: var(--fw-regular);
+}
+.sai-type-body-lg { font-size: var(--fs-body-lg); }
+.sai-type-body    { font-size: var(--fs-body); }
+.sai-type-body-sm { font-size: var(--fs-body-sm); }
+
+.sai-type-caption {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  color: var(--fg-muted);
+  line-height: var(--lh-normal);
+}
+
+.sai-type-overline {
+  font-family: var(--font-body);
+  font-size: var(--fs-overline);
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-overline);
+  font-weight: var(--fw-bold);
+}
+
+.sai-type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+  color: var(--fg-default);
+  letter-spacing: 0;
+}
+
+/* Base prose container */
+.sai-prose {
+  font-family: var(--font-body);
+  color: var(--fg-default);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+}
+.sai-prose h1 { font: var(--fw-bold) var(--fs-h1)/var(--lh-snug) var(--font-display); color: var(--fg-strong); margin: 0 0 var(--sp-4); }
+.sai-prose h2 { font: var(--fw-semibold) var(--fs-h2)/var(--lh-snug) var(--font-display); color: var(--fg-strong); margin: var(--sp-8) 0 var(--sp-3); }
+.sai-prose h3 { font: var(--fw-semibold) var(--fs-h3)/var(--lh-snug) var(--font-display); color: var(--fg-strong); margin: var(--sp-6) 0 var(--sp-2); }
+.sai-prose p  { margin: 0 0 var(--sp-4); }
+.sai-prose a  { color: var(--sai-aqua-700); text-decoration: underline; text-underline-offset: 2px; }
+.sai-prose a:hover { color: var(--sai-navy-800); }
+.sai-prose code { font: var(--fw-medium) 0.9em/1.4 var(--font-mono); background: var(--sai-gray-100); padding: 0.1em 0.4em; border-radius: var(--r-xs); color: var(--sai-navy-800); }

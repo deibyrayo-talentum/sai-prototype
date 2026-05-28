@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--fg-default);
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+}
+
+.proto-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 95% 15%, rgba(45, 156, 219, 0.14), transparent 34%),
+    linear-gradient(180deg, #ffffff 0%, #f4fafe 100%);
+}
+
+.proto-center {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.proto-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--sai-navy-800);
+  text-transform: uppercase;
+}
+
+.proto-card {
+  background: var(--sai-white);
+  border: 1px solid var(--sai-gray-200);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.proto-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.proto-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--sai-gray-200);
+}
+
+.proto-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--sai-gray-100);
+  font-size: 14px;
+}
+
+.proto-layout-internal {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  background: #f7f9fc;
+}
+
+.proto-sidebar {
+  border-right: 1px solid #e9edf5;
+  background: var(--sai-white);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.proto-main {
+  padding: 16px;
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 12px;
+  align-content: start;
+  align-items: start;
+}
+
+.proto-main > * {
+  align-self: start;
+  height: auto;
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .proto-layout-internal {
+    grid-template-columns: 1fr;
+  }
+
+  .proto-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #e9edf5;
+    padding: 14px 16px;
+  }
+
+  .proto-main {
+    padding: 12px;
+  }
+
+  .proto-sidebar nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .proto-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
